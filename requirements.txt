@@ -1,0 +1,11 @@
+numpy==1.26.4
+scipy==1.15.3
+scikit-learn==1.7.2
+pandas==2.3.3
+joblib
+prefetch-generator
+tqdm
+fair-esm==2.0.0
+biopython
+rdkit==2025.9.5
+matplotlib
