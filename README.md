@@ -2,7 +2,7 @@
 
 Code for **IMDF-DTI: selection-guided asymmetric recalibration and drug-conditioned regional attention for interpretable multimodal drug–target interaction prediction**.
 
-IMDF-DTI combines a multiview predictor (X-Mask, DFGU and RESCAL-Hybrid) with a drug-conditioned global–regional predictor. The two predictors are trained separately and combined through calibrated probability fusion; ensemble prediction averages calibrated member probabilities within each path before applying the common fusion weight.
+IMDF-DTI combines a multiview predictor (X-Mask, DFGU and RESCAL-Hybrid) with a drug-conditioned global–regional predictor. 
 
 ## Installation
 
@@ -100,7 +100,3 @@ Supply `--multiview-temperatures` in the same order as the exported multiview ch
 | `interpretability.py` | Residue attribution, contact enrichment and controlled occlusion primitives |
 
 Attribution and occlusion functions take caller-supplied model batches and residue mappings. Batch-aware functions retain the surrounding input batch when evaluating a selected pair.
-
-## Acknowledgments
-
-The sequence and graph backbone builds on [MIF-DTI](https://github.com/sjh126/MIF-DTI). Original source attribution is retained in reused files. Protein features use [ESM-2](https://github.com/facebookresearch/esm).
