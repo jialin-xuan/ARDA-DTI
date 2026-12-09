@@ -21,7 +21,7 @@ def protein_init(seqs):
     model_location = "esm2_t33_650M_UR50D"
     
     # 设置PyTorch Hub的下载目录
-    torch.hub.set_dir(os.environ.get("IMDF_TORCH_CACHE", str(Path(__file__).resolve().parents[1] / ".cache" / "torch")))
+    torch.hub.set_dir(os.environ.get("ARDA_DTI_TORCH_CACHE", str(Path(__file__).resolve().parents[1] / ".cache" / "torch")))
     
     model, alphabet = esm.pretrained.load_model_and_alphabet(model_location)
     model.eval()

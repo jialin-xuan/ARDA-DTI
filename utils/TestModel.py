@@ -9,9 +9,9 @@ from sklearn.metrics import average_precision_score
 from sklearn.metrics import (accuracy_score, auc, precision_recall_curve,
                              precision_score, recall_score, roc_auc_score)
 
-# ... (test_precess 和 test_MIF_precess 函数保持不变) ...
+# ... (test_precess 和 test_ARDA_precess 函数保持不变) ...
 
-def test_MIF_precess(MODEL, pbar, LOSS, DEVICE, FOLD_NUM):
+def test_ARDA_precess(MODEL, pbar, LOSS, DEVICE, FOLD_NUM):
     # 切换模型为评估模式
     if isinstance(MODEL, list):
         for item in MODEL:
@@ -70,14 +70,14 @@ def test_MIF_precess(MODEL, pbar, LOSS, DEVICE, FOLD_NUM):
     # 注意：test_model 接收的是 T, P (预测概率), loss... 而非预测标签
     # 因此这里返回 S (预测分数/概率)
     return Y, S, np.average(test_losses), Accuracy, Precision, Recall, AUC, PRC
-     # 实际代码请保留你原有的 test_MIF_precess 内容
+     # 实际代码请保留你原有的 test_ARDA_precess 内容
 
 def test_precess(MODEL, pbar, LOSS, DEVICE, FOLD_NUM):
-    # 📍 修正：直接重用 test_MIF_precess 的逻辑，不要重复写循环耗尽 pbar
-    return test_MIF_precess(MODEL, pbar, LOSS, DEVICE, FOLD_NUM)
+    # 📍 修正：直接重用 test_ARDA_precess 的逻辑，不要重复写循环耗尽 pbar
+    return test_ARDA_precess(MODEL, pbar, LOSS, DEVICE, FOLD_NUM)
 
 
-def test_model(MODEL, dataset_loader, save_path, DATASET, LOSS, DEVICE, dataset_class="Train", save=True, FOLD_NUM=1, MIF=False):
+def test_model(MODEL, dataset_loader, save_path, DATASET, LOSS, DEVICE, dataset_class="Train", save=True, FOLD_NUM=1, ARDA=False):
     test_pbar = tqdm(
         enumerate(
             BackgroundGenerator(dataset_loader)),
@@ -85,7 +85,7 @@ def test_model(MODEL, dataset_loader, save_path, DATASET, LOSS, DEVICE, dataset_
     
     # 执行测试流程
     T, P, loss_test, Accuracy_test, Precision_test, Recall_test, AUC_test, PRC_test = \
-        test_MIF_precess(MODEL, test_pbar, LOSS, DEVICE, FOLD_NUM) if MIF else test_precess(MODEL, test_pbar, LOSS, DEVICE, FOLD_NUM)
+        test_ARDA_precess(MODEL, test_pbar, LOSS, DEVICE, FOLD_NUM) if ARDA else test_precess(MODEL, test_pbar, LOSS, DEVICE, FOLD_NUM)
     
     # 保存预测结果文本
     if save:

@@ -35,7 +35,7 @@ HERE = Path(__file__).resolve().parent
 
 ALPHAS = [0., .02, .05, .1, .15, .2, .3, .5, .7, 1.]
 
-FORMAT = 'imdf_drug_region_prior_Tbase_v1'
+FORMAT = 'arda_dti_drug_region_prior_Tbase_v1'
 
 MIXBASE_KIND = 'calibration_only_temperature_control_membermean32'
 
@@ -184,7 +184,7 @@ def save_predictions(output, prefix, cache, base, prior, alpha, fixed,
                 temperature_control_probability=fixed['temperature_control'][selected],
                 mixbase_probability=fixed['temperature_control'][selected],
                 alpha=np.asarray(alpha, dtype=np.float64),
-                format=np.asarray('imdf_region_Tbase_predictions_v1'),
+                format=np.asarray('arda_dti_region_Tbase_predictions_v1'),
                 result_kind=np.asarray(result_kind), mixbase_kind=np.asarray(MIXBASE_KIND),
                 fallback_kind=np.asarray(FALLBACK_KIND),
                 score_kind=np.asarray(SCORE_KIND if result_kind == 'Tbase_candidate' else result_kind),

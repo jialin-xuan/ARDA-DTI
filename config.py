@@ -20,7 +20,7 @@ class hyperparameter():
         self.gate_lr_ratio = 0.1   # gate 学习率与主模型学习率的比例
         self.gate_update_interval = 5 # gate 每隔多少轮更新一次
         self.gate_freeze_epochs = 10  # 前多少轮完全冻结 gate
-        # 消融实验开关 (默认全开即为 Full IMDF-DTI)
+        # 消融实验开关 (默认全开即为 Full ARDA-DTI)
         self.use_xmask = True             # 是否使用跨模态掩码 (X-Mask)
         self.use_dfgu = True              # 是否使用双特征引导单元 (DFGU)
         self.use_rescal_hybrid = True     # 是否使用 RESCAL 混合交互层

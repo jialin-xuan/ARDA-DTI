@@ -1,4 +1,4 @@
-"""Train the IMDF-DTI multiview predictor."""
+"""Train the ARDA-DTI multiview predictor."""
 import argparse
 from pathlib import Path
 
@@ -25,11 +25,11 @@ def main():
         np.savez_compressed(split_dir / f"fold_{fold+1}.npz", train_source_indices=np.asarray(train),
                             valid_source_indices=np.asarray(valid), test_source_indices=test)
     import torch
-    from RunModel import run_MIF_model
-    from model import MIFDTI
+    from RunModel import run_ARDA_model
+    from model import ARDADTI
     device = torch.device(f"cuda:{args.gpu}" if torch.cuda.is_available() else "cpu")
     Path("DataSets/Preprocessed").mkdir(parents=True, exist_ok=True)
-    run_MIF_model(SEED=args.seed, DATASET=args.dataset, MODEL=MIFDTI,
+    run_ARDA_model(SEED=args.seed, DATASET=args.dataset, MODEL=ARDADTI,
                   K_Fold=args.fold, LOSS="CELoss", device=device, ABLATION=args.ablation)
 
 if __name__ == "__main__":

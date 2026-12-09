@@ -6,7 +6,7 @@ import joblib
 import numpy as np
 import torch
 from torch_geometric.loader import DataLoader
-from model import MIFDTI
+from model import ARDADTI
 from config import hyperparameter
 from utils.dataset import ProteinMoleculeDataset
 
@@ -36,7 +36,7 @@ def main():
                       follow_batch=['mol_x','clique_x','prot_node_aa'])
     logits=[]
     for checkpoint in args.checkpoint:
-        model=MIFDTI(device=device,hp=hyperparameter()).to(device)
+        model=ARDADTI(device=device,hp=hyperparameter()).to(device)
         state=torch.load(checkpoint,map_location='cpu',weights_only=False)
         if isinstance(state,dict) and 'state_dict' in state:state=state['state_dict']
         model.load_state_dict(state,strict=True)

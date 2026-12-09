@@ -13,12 +13,12 @@ from torch_geometric.nn import (
                                 )#GATConv：图注意力卷积层，基于注意力机制捕捉节点间的依赖关系。SAGPooling：自注意力图池化层，对图节点进行动态池化（保留重要节点）。LayerNorm：适配图数据的层归一化（按 batch 内的图独立归一化）。global_add_pool：全局图池化层，将每个图的节点特征进行求和，得到图级别的表示。
 from config import hyperparameter
 
-class MIF_conv_block(nn.Module):# MIF卷积块类，用于构建MIF模型中的卷积层
+class ARDA_conv_block(nn.Module):# ARDA卷积块类，用于构建ARDA模型中的卷积层
     """
-    MIF卷积块：包含GATConv层，LayerNorm和SAGPooling
+    ARDA卷积块：包含GATConv层，LayerNorm和SAGPooling
     """
-    def __init__(self, in_channels=200, out_channels=200, num_heads=4, dropout=0.3):# 初始化MIF卷积块
-        super(MIF_conv_block, self).__init__()# 调用父类初始化方法
+    def __init__(self, in_channels=200, out_channels=200, num_heads=4, dropout=0.3):# 初始化ARDA卷积块
+        super(ARDA_conv_block, self).__init__()# 调用父类初始化方法
         self.in_channels = in_channels
         self.out_channels = out_channels
         self.num_heads = num_heads
@@ -42,12 +42,12 @@ class MIF_conv_block(nn.Module):# MIF卷积块类，用于构建MIF模型中的�
         return x, global_graph_emb
 
 
-class MIFBlock(nn.Module):# MIF核心模块类，用于处理药物和蛋白质的相互作用
+class ARDABlock(nn.Module):# ARDA核心模块类，用于处理药物和蛋白质的相互作用
     """
-    MIF核心模块：处理药物和蛋白质的相互作用
+    ARDA核心模块：处理药物和蛋白质的相互作用
     """
-    def __init__(self, in_channels=200, out_channels=200, num_heads=5, dropout=0.4):# 初始化MIF核心模块
-        super(MIFBlock, self).__init__()
+    def __init__(self, in_channels=200, out_channels=200, num_heads=5, dropout=0.4):# 初始化ARDA核心模块
+        super(ARDABlock, self).__init__()
         
         self.hidden_channels = out_channels // (num_heads*2)
         # 药物内部卷积
@@ -105,12 +105,12 @@ class MIFBlock(nn.Module):# MIF核心模块类，用于处理药物和蛋白质�
 
         return atom_x, aa_x, drug_global_repr, prot_global_repr
 
-class MIFBlock_1D(nn.Module):# 1D MIF模块类，用于处理序列数据（如药物SMILES和蛋白质序列）
+class ARDABlock_1D(nn.Module):# 1D ARDA模块类，用于处理序列数据（如药物SMILES和蛋白质序列）
     """
-    1D MIF模块：处理序列数据（如药物SMILES和蛋白质序列）
+    1D ARDA模块：处理序列数据（如药物SMILES和蛋白质序列）
     """
-    def __init__(self, input_dim=200, conv=50, drug_kernel=[4, 6, 8], prot_kernel=[4, 8, 12]):# 初始化1D MIF模块
-        super(MIFBlock_1D, self).__init__()# 调用父类nn.Module的初始化方法
+    def __init__(self, input_dim=200, conv=50, drug_kernel=[4, 6, 8], prot_kernel=[4, 8, 12]):# 初始化1D ARDA模块
+        super(ARDABlock_1D, self).__init__()# 调用父类nn.Module的初始化方法
         self.attention_dim = conv * 4# 注意力层的维度，等于卷积层输出通道数的4倍
         self.mix_attention_head = 5# 混合注意力头数
 
@@ -150,12 +150,12 @@ class MIFBlock_1D(nn.Module):# 1D MIF模块类，用于处理序列数据（如�
         return drugConv, proteinConv, drugPool, proteinPool
 
 
-class MIFDTI(nn.Module):# MIF-DTI主模型类，用于药物-蛋白质交互预测
+class ARDADTI(nn.Module):# ARDA-DTI主模型类，用于药物-蛋白质交互预测
     """
-    MIF-DTI主模型
+    ARDA-DTI主模型
     """
-    def __init__(self, depth=3, device='cuda:0', hp=None):# 初始化MIF-DTI模型
-        super(MIFDTI, self).__init__()# 调用父类nn.Module的初始化方法
+    def __init__(self, depth=3, device='cuda:0', hp=None):# 初始化ARDA-DTI模型
+        super(ARDADTI, self).__init__()# 调用父类nn.Module的初始化方法
 
         self.drug_in_channels = 43# 药物原子特征维度
         self.prot_in_channels = 33# 蛋白质氨基酸特征维度
@@ -188,13 +188,13 @@ class MIFDTI(nn.Module):# MIF-DTI主模型类，用于药物-蛋白质交互预�
         self.prot_aa = MLP([self.prot_in_channels, self.hidden_channels * 2, self.hidden_channels], out_norm=True) 
 
         # 编码器模块列表（图神经网络部分）
-        self.blocks = nn.ModuleList([MIFBlock() for _ in range(depth)])
+        self.blocks = nn.ModuleList([ARDABlock() for _ in range(depth)])
 
         # 序列嵌入
         self.drug_seq_emb = nn.Embedding(65, self.hidden_channels, padding_idx=0)
         self.prot_seq_emb = nn.Embedding(26, self.hidden_channels, padding_idx=0)
         # 编码器模块列表（序列部分）
-        self.blocks_1D = nn.ModuleList([MIFBlock_1D() for _ in range(depth)])
+        self.blocks_1D = nn.ModuleList([ARDABlock_1D() for _ in range(depth)])
 
         # 最终的预测层（RESCAL）
         # self.attn = RESCAL(self.hidden_channels, self.depth*2)

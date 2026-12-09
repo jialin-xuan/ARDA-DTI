@@ -25,7 +25,7 @@ from tqdm import tqdm
 
 from config import hyperparameter
 
-from model import MIFDTI
+from model import ARDADTI
 
 from utils.DataPrepare import get_kfold_data, shuffle_dataset
 
@@ -47,7 +47,7 @@ import json
 
 import csv
 
-def run_MIF_model(SEED, DATASET, MODEL, K_Fold, LOSS, device, ABLATION='full'):
+def run_ARDA_model(SEED, DATASET, MODEL, K_Fold, LOSS, device, ABLATION='full'):
     """设置随机种子"""
     random.seed(SEED)
     torch.manual_seed(SEED)
@@ -285,9 +285,9 @@ def run_MIF_model(SEED, DATASET, MODEL, K_Fold, LOSS, device, ABLATION='full'):
         'load best checkpoint'
         model.load_state_dict(torch.load(early_stopping.savepath + f"/valid_best_checkpoint-{str(device).replace(':', '_')}.pth", weights_only=True))
         'test model'
-        trainset_test_stable_results, _, _, _, _, _ = test_model(model, train_loader, save_path, DATASET, Loss, device, dataset_class='Train', FOLD_NUM=1, MIF=True)
-        validset_test_stable_results, _, _, _, _, _ = test_model(model, valid_loader, save_path, DATASET, Loss, device, dataset_class='Valid', FOLD_NUM=1, MIF=True)
-        testset_test_stable_results, Accuracy_test, Precision_test, Recall_test, AUC_test, PRC_test = test_model(model, test_loader, save_path, DATASET, Loss, device, dataset_class='Test', FOLD_NUM=1, MIF=True)
+        trainset_test_stable_results, _, _, _, _, _ = test_model(model, train_loader, save_path, DATASET, Loss, device, dataset_class='Train', FOLD_NUM=1, ARDA=True)
+        validset_test_stable_results, _, _, _, _, _ = test_model(model, valid_loader, save_path, DATASET, Loss, device, dataset_class='Valid', FOLD_NUM=1, ARDA=True)
+        testset_test_stable_results, Accuracy_test, Precision_test, Recall_test, AUC_test, PRC_test = test_model(model, test_loader, save_path, DATASET, Loss, device, dataset_class='Test', FOLD_NUM=1, ARDA=True)
         AUC_List_stable.append(AUC_test)
         Accuracy_List_stable.append(Accuracy_test)
         AUPR_List_stable.append(PRC_test)
